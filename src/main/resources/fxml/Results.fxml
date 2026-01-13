@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.baccalaureatplus.controller.ResultsController"
+            styleClass="results-container">
+    
+    <top>
+        <VBox alignment="CENTER" spacing="10" styleClass="results-header">
+            <padding>
+                <Insets top="30" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="🎉 Résultats de la partie" styleClass="results-title">
+                <font>
+                    <Font name="System Bold" size="36"/>
+                </font>
+            </Label>
+            
+            <HBox alignment="CENTER" spacing="30">
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Lettre" styleClass="info-label"/>
+                    <Label fx:id="letterLabel" text="A" styleClass="letter-result"/>
+                </VBox>
+                
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Score total" styleClass="info-label"/>
+                    <Label fx:id="totalScoreLabel" text="0" styleClass="score-result"/>
+                </VBox>
+                
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Mots validés" styleClass="info-label"/>
+                    <Label fx:id="validatedCountLabel" text="0/10" styleClass="validated-count"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="20" right="40" bottom="20" left="40"/>
+            </padding>
+            
+            <Label text="Détail par catégorie" styleClass="section-title"/>
+            
+            <TableView fx:id="resultsTable" prefHeight="350" styleClass="results-table">
+                <columns>
+                    <TableColumn fx:id="categoryColumn" text="Catégorie" prefWidth="150">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="category"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                    
+                    <TableColumn fx:id="wordColumn" text="Mot proposé" prefWidth="200">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="word"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                    
+                    <TableColumn fx:id="statusColumn" text="Statut" prefWidth="120">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="status"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                    
+                    <TableColumn fx:id="pointsColumn" text="Points" prefWidth="100">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="points"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                </columns>
+                
+                <placeholder>
+                    <Label text="Aucune donnée disponible"/>
+                </placeholder>
+            </TableView>
+            
+            <!-- Classement multijoueur (si applicable) -->
+            <VBox fx:id="multiplayerResults" visible="false" managed="false" spacing="10">
+                <Label text="Classement de la partie" styleClass="section-title"/>
+                
+                <TableView fx:id="rankingTable" prefHeight="200" styleClass="ranking-table">
+                    <columns>
+                        <TableColumn text="Rang" prefWidth="80"/>
+                        <TableColumn text="Joueur" prefWidth="200"/>
+                        <TableColumn text="Score" prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+    
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" styleClass="results-footer">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+            
+            <Button fx:id="playAgainButton" text="🔄 Rejouer" 
+                    onAction="#handlePlayAgain" styleClass="btn-primary" prefWidth="180" prefHeight="45"/>
+            
+            <Button fx:id="exportPdfButton" text="📄 Exporter PDF" 
+                    onAction="#handleExportPdf" styleClass="btn-secondary" prefWidth="180" prefHeight="45"/>
+            
+            <Button fx:id="exportCsvButton" text="📊 Exporter CSV" 
+                    onAction="#handleExportCsv" styleClass="btn-secondary" prefWidth="180" prefHeight="45"/>
+            
+            <Button fx:id="menuButton" text="🏠 Menu principal" 
+                    onAction="#handleMainMenu" styleClass="btn-outline" prefWidth="180" prefHeight="45"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

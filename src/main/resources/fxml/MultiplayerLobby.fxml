@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.baccalaureatplus.controller.MultiplayerLobbyController"
+            styleClass="lobby-container">
+    
+    <top>
+        <VBox alignment="CENTER" spacing="10" styleClass="lobby-header">
+            <padding>
+                <Insets top="20" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <Label text="🌐 Salon Multijoueur" styleClass="lobby-title">
+                <font>
+                    <Font name="System Bold" size="32"/>
+                </font>
+            </Label>
+            
+            <HBox alignment="CENTER" spacing="10">
+                <Label text="Code de session:" styleClass="session-label"/>
+                <Label fx:id="sessionIdLabel" text="XXXXXXXX" styleClass="session-code">
+                    <font>
+                        <Font name="System Bold" size="20"/>
+                    </font>
+                </Label>
+                <Button fx:id="copyButton" text="📋" onAction="#handleCopySessionId" styleClass="btn-icon"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <HBox spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- Liste des joueurs -->
+            <VBox prefWidth="300" spacing="10" styleClass="players-section">
+                <Label text="Joueurs connectés" styleClass="section-title"/>
+                
+                <ListView fx:id="playersListView" prefHeight="300" styleClass="players-list">
+                    <placeholder>
+                        <Label text="En attente de joueurs..."/>
+                    </placeholder>
+                </ListView>
+                
+                <HBox alignment="CENTER" spacing="10">
+                    <Label fx:id="playersCountLabel" text="0/8 joueurs"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <CheckBox fx:id="readyCheckBox" text="Prêt" onAction="#handleReadyToggle"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Configuration et chat -->
+            <VBox HBox.hgrow="ALWAYS" spacing="15">
+                <!-- Configuration (hôte uniquement) -->
+                <VBox fx:id="hostConfigSection" spacing="10" styleClass="config-section">
+                    <Label text="⚙️ Configuration" styleClass="section-title"/>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Durée (secondes):"/>
+                        <Spinner fx:id="durationSpinner" prefWidth="100" min="30" max="300" 
+                                 initialValue="120" editable="true"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Catégories:"/>
+                        <Button fx:id="manageCategoriesButton" text="Gérer" 
+                                onAction="#handleManageCategories" styleClass="btn-small"/>
+                    </HBox>
+                    
+                    <Button fx:id="startGameButton" text="🚀 Démarrer la partie" 
+                            onAction="#handleStartGame" styleClass="btn-success" 
+                            prefWidth="250" prefHeight="40" disable="true"/>
+                </VBox>
+                
+                <!-- Chat -->
+                <VBox VBox.vgrow="ALWAYS" spacing="10" styleClass="chat-section">
+                    <Label text="💬 Chat" styleClass="section-title"/>
+                    
+                    <ListView fx:id="chatListView" VBox.vgrow="ALWAYS" styleClass="chat-list"/>
+                    
+                    <HBox spacing="10">
+                        <TextField fx:id="chatInput" HBox.hgrow="ALWAYS" 
+                                   promptText="Tapez votre message..." onAction="#handleSendChat"/>
+                        <Button fx:id="sendChatButton" text="Envoyer" 
+                                onAction="#handleSendChat" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+    
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" styleClass="lobby-footer">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <Label fx:id="statusLabel" text="En attente de joueurs..." styleClass="status-text"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button fx:id="leaveButton" text="❌ Quitter le salon" 
+                    onAction="#handleLeave" styleClass="btn-danger"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

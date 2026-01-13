@@ -1,0 +1,666 @@
+/* ===========================================
+   Baccalauréat+ - Styles CSS
+   Thème principal
+   =========================================== */
+
+/* Variables de couleurs (simulées) */
+.root {
+    -fx-primary-color: #3498db;
+    -fx-primary-dark: #2980b9;
+    -fx-secondary-color: #2ecc71;
+    -fx-secondary-dark: #27ae60;
+    -fx-accent-color: #9b59b6;
+    -fx-danger-color: #e74c3c;
+    -fx-warning-color: #f39c12;
+    -fx-success-color: #27ae60;
+    
+    -fx-bg-primary: #f8f9fa;
+    -fx-bg-secondary: #ffffff;
+    -fx-bg-dark: #2c3e50;
+    
+    -fx-text-primary: #2c3e50;
+    -fx-text-secondary: #7f8c8d;
+    -fx-text-light: #ffffff;
+    
+    -fx-border-color: #dce0e4;
+    -fx-border-radius: 8px;
+    
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+/* ============= CONTENEURS PRINCIPAUX ============= */
+
+.main-container {
+    -fx-background-color: linear-gradient(to bottom, #667eea, #764ba2);
+}
+
+.game-container, .results-container, .lobby-container,
+.categories-manager, .settings-container, .leaderboard-container {
+    -fx-background-color: #f8f9fa;
+}
+
+/* ============= EN-TÊTES ============= */
+
+.header {
+    -fx-background-color: transparent;
+}
+
+.title-main {
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);
+}
+
+.title-arabic {
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.subtitle {
+    -fx-text-fill: rgba(255,255,255,0.8);
+    -fx-font-size: 16px;
+}
+
+.page-header {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 0 0 1 0;
+}
+
+.page-title {
+    -fx-text-fill: #2c3e50;
+}
+
+.page-subtitle {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-size: 14px;
+}
+
+/* ============= BOUTONS ============= */
+
+.btn-primary {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.4), 10, 0, 0, 3);
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2980b9;
+    -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.6), 15, 0, 0, 5);
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #1f618d;
+}
+
+.btn-secondary {
+    -fx-background-color: #9b59b6;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #8e44ad;
+}
+
+.btn-success {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: #219a52;
+}
+
+.btn-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #c0392b;
+}
+
+.btn-warning {
+    -fx-background-color: #f39c12;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-warning:hover {
+    -fx-background-color: #d68910;
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: #3498db;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #3498db;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.btn-icon {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-font-size: 16px;
+}
+
+.btn-icon:hover {
+    -fx-background-color: rgba(0,0,0,0.1);
+    -fx-background-radius: 4px;
+}
+
+.btn-small {
+    -fx-font-size: 12px;
+    -fx-padding: 5 10;
+}
+
+/* ============= CHAMPS DE SAISIE ============= */
+
+.text-field-main {
+    -fx-background-color: white;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 16px;
+    -fx-padding: 12px 15px;
+}
+
+.text-field-main:focused {
+    -fx-border-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.5), 10, 0, 0, 0);
+}
+
+.player-input .label-input {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Champs de texte standard */
+.text-field, .text-area, .password-field {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused, .text-area:focused, .password-field:focused {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.2), 8, 0, 0, 0);
+}
+
+/* ============= SECTION JEU ============= */
+
+.game-header {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 0 0 1 0;
+}
+
+.game-info-bar {
+    -fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.info-label {
+    -fx-text-fill: rgba(255,255,255,0.8);
+    -fx-font-size: 12px;
+}
+
+.info-value {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.letter-display {
+    -fx-text-fill: white;
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-background-radius: 50%;
+    -fx-padding: 15px 25px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);
+}
+
+.timer-display {
+    -fx-text-fill: white;
+}
+
+.timer-display.warning {
+    -fx-text-fill: #f39c12;
+}
+
+.timer-display.danger {
+    -fx-text-fill: #e74c3c;
+}
+
+.timer-progress {
+    -fx-accent: #27ae60;
+}
+
+.timer-progress .bar {
+    -fx-background-color: #27ae60;
+    -fx-background-radius: 5px;
+}
+
+.timer-progress .track {
+    -fx-background-color: rgba(255,255,255,0.3);
+    -fx-background-radius: 5px;
+}
+
+.score-display {
+    -fx-text-fill: #f1c40f;
+    -fx-effect: dropshadow(gaussian, rgba(241,196,15,0.5), 5, 0, 0, 0);
+}
+
+/* Conteneur des catégories de jeu */
+.categories-container {
+    -fx-background-color: #f8f9fa;
+}
+
+.category-row {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 15px 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}
+
+.category-row:hover {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.15), 8, 0, 0, 3);
+}
+
+.category-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-min-width: 150px;
+}
+
+.category-input {
+    -fx-font-size: 15px;
+}
+
+.category-status {
+    -fx-font-size: 20px;
+}
+
+/* Pied de page du jeu */
+.game-footer {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ============= RÉSULTATS ============= */
+
+.results-header {
+    -fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.results-title {
+    -fx-text-fill: white;
+}
+
+.letter-result {
+    -fx-text-fill: #f1c40f;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.score-result {
+    -fx-text-fill: #27ae60;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.validated-count {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.results-table, .categories-table, .leaderboard-table, .ranking-table {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.results-table .column-header, .categories-table .column-header,
+.leaderboard-table .column-header, .ranking-table .column-header {
+    -fx-background-color: #f8f9fa;
+    -fx-font-weight: bold;
+}
+
+.results-footer {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ============= LOBBY MULTIJOUEUR ============= */
+
+.lobby-header {
+    -fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.lobby-title {
+    -fx-text-fill: white;
+}
+
+.session-label {
+    -fx-text-fill: rgba(255,255,255,0.8);
+}
+
+.session-code {
+    -fx-text-fill: #f1c40f;
+    -fx-background-color: rgba(0,0,0,0.2);
+    -fx-padding: 5px 15px;
+    -fx-background-radius: 5px;
+}
+
+.players-section, .config-section, .chat-section {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 15px;
+}
+
+.players-list, .chat-list {
+    -fx-background-color: transparent;
+    -fx-border-color: #dce0e4;
+    -fx-border-radius: 5px;
+}
+
+.lobby-footer {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ============= CLASSEMENT ============= */
+
+.podium {
+    -fx-padding: 20px;
+}
+
+.podium-item {
+    -fx-background-radius: 10px;
+    -fx-padding: 20px 30px;
+    -fx-min-width: 150px;
+}
+
+.podium-item.gold {
+    -fx-background-color: linear-gradient(to bottom, #f1c40f, #d4ac0d);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.podium-item.silver {
+    -fx-background-color: linear-gradient(to bottom, #bdc3c7, #95a5a6);
+}
+
+.podium-item.bronze {
+    -fx-background-color: linear-gradient(to bottom, #e67e22, #d35400);
+}
+
+.medal-icon {
+    -fx-font-size: 36px;
+}
+
+.podium-name {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.podium-score {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.global-stats {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 20px;
+}
+
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3498db;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* ============= PARAMÈTRES ============= */
+
+.settings-section {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 20px;
+}
+
+.test-result {
+    -fx-font-style: italic;
+}
+
+.test-result.success {
+    -fx-text-fill: #27ae60;
+}
+
+.test-result.error {
+    -fx-text-fill: #e74c3c;
+}
+
+/* ============= FORMULAIRES ============= */
+
+.edit-form {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 20px;
+}
+
+.form-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* ============= PIEDS DE PAGE ============= */
+
+.footer, .page-footer {
+    -fx-background-color: rgba(0,0,0,0.1);
+}
+
+.status-text {
+    -fx-text-fill: rgba(255,255,255,0.8);
+    -fx-font-size: 13px;
+}
+
+.version-text {
+    -fx-text-fill: rgba(255,255,255,0.6);
+    -fx-font-size: 12px;
+}
+
+/* ============= COMPOSANTS COMMUNS ============= */
+
+.separator {
+    -fx-background-color: #dce0e4;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #3498db;
+}
+
+/* Spinner */
+.spinner {
+    -fx-background-color: white;
+    -fx-border-color: #dce0e4;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+/* CheckBox */
+.check-box {
+    -fx-text-fill: #2c3e50;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: #3498db;
+}
+
+/* RadioButton */
+.radio-button {
+    -fx-text-fill: #2c3e50;
+}
+
+.radio-button:selected > .radio {
+    -fx-background-color: #3498db;
+}
+
+/* Tooltip */
+.tooltip {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 12px;
+}
+
+/* ============= ANIMATIONS ============= */
+
+.btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning, .btn-outline {
+    -fx-transition: all 0.2s ease;
+}
+
+/* ============= THÈME SOMBRE ============= */
+
+.dark-theme .main-container {
+    -fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);
+}
+
+.dark-theme .game-container, 
+.dark-theme .results-container,
+.dark-theme .categories-manager,
+.dark-theme .settings-container,
+.dark-theme .leaderboard-container {
+    -fx-background-color: #1a1a2e;
+}
+
+.dark-theme .page-header,
+.dark-theme .game-footer,
+.dark-theme .results-footer,
+.dark-theme .page-footer {
+    -fx-background-color: #16213e;
+    -fx-border-color: #0f3460;
+}
+
+.dark-theme .category-row,
+.dark-theme .settings-section,
+.dark-theme .edit-form,
+.dark-theme .players-section,
+.dark-theme .config-section,
+.dark-theme .chat-section,
+.dark-theme .global-stats {
+    -fx-background-color: #16213e;
+    -fx-border-color: #0f3460;
+}
+
+.dark-theme .page-title,
+.dark-theme .section-title,
+.dark-theme .category-label,
+.dark-theme .form-title {
+    -fx-text-fill: #e8e8e8;
+}
+
+.dark-theme .page-subtitle,
+.dark-theme .info-label {
+    -fx-text-fill: #a0a0a0;
+}
+
+.dark-theme .text-field,
+.dark-theme .text-area,
+.dark-theme .password-field,
+.dark-theme .combo-box,
+.dark-theme .spinner {
+    -fx-background-color: #0f3460;
+    -fx-border-color: #1a1a2e;
+    -fx-text-fill: #e8e8e8;
+}
+
+.dark-theme .results-table,
+.dark-theme .categories-table,
+.dark-theme .leaderboard-table {
+    -fx-background-color: #16213e;
+    -fx-border-color: #0f3460;
+}

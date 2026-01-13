@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.baccalaureatplus.controller.SettingsController"
+            styleClass="settings-container">
+    
+    <top>
+        <VBox alignment="CENTER" spacing="10" styleClass="page-header">
+            <padding>
+                <Insets top="20" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <Label text="⚙️ Paramètres" styleClass="page-title">
+                <font>
+                    <Font name="System Bold" size="28"/>
+                </font>
+            </Label>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="settings-scroll">
+            <VBox spacing="25">
+                <padding>
+                    <Insets top="20" right="40" bottom="20" left="40"/>
+                </padding>
+                
+                <!-- Section Jeu -->
+                <VBox spacing="15" styleClass="settings-section">
+                    <Label text="🎮 Paramètres de jeu" styleClass="section-title"/>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Durée par défaut (secondes):" prefWidth="200"/>
+                        <Spinner fx:id="defaultDurationSpinner" prefWidth="120" min="30" max="600" 
+                                 initialValue="120" editable="true"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Sons activés:" prefWidth="200"/>
+                        <CheckBox fx:id="soundEnabledCheckBox" selected="true"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Animations activées:" prefWidth="200"/>
+                        <CheckBox fx:id="animationsEnabledCheckBox" selected="true"/>
+                    </HBox>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Section API -->
+                <VBox spacing="15" styleClass="settings-section">
+                    <Label text="🌐 Configuration API de validation" styleClass="section-title"/>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Type d'API:" prefWidth="200"/>
+                        <ComboBox fx:id="apiTypeComboBox" prefWidth="250">
+                            <items>
+                                <String fx:value="dictionaryapi"/>
+                                <String fx:value="datamuse"/>
+                                <String fx:value="wikipedia"/>
+                                <String fx:value="custom"/>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                    
+                    <VBox fx:id="customApiSection" spacing="10" visible="false" managed="false">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="URL de l'API:" prefWidth="200"/>
+                            <TextField fx:id="apiUrlField" prefWidth="400" 
+                                       promptText="https://api.example.com/validate/{word}"/>
+                        </HBox>
+                        
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="Clé API (optionnel):" prefWidth="200"/>
+                            <PasswordField fx:id="apiKeyField" prefWidth="400"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Timeout (secondes):" prefWidth="200"/>
+                        <Spinner fx:id="apiTimeoutSpinner" prefWidth="120" min="5" max="60" 
+                                 initialValue="10" editable="true"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Button fx:id="testApiButton" text="🔍 Tester la connexion API" 
+                                onAction="#handleTestApi" styleClass="btn-secondary"/>
+                        <Label fx:id="apiTestResultLabel" text="" styleClass="test-result"/>
+                    </HBox>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Section Base de données -->
+                <VBox spacing="15" styleClass="settings-section">
+                    <Label text="🗄️ Base de données" styleClass="section-title"/>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Type:" prefWidth="200"/>
+                        <ComboBox fx:id="dbTypeComboBox" prefWidth="200">
+                            <items>
+                                <String fx:value="mysql"/>
+                                <String fx:value="postgresql"/>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="URL de connexion:" prefWidth="200"/>
+                        <TextField fx:id="dbUrlField" prefWidth="400" 
+                                   promptText="jdbc:mysql://localhost:3306/baccalaureat_plus"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Utilisateur:" prefWidth="200"/>
+                        <TextField fx:id="dbUserField" prefWidth="200" promptText="root"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Mot de passe:" prefWidth="200"/>
+                        <PasswordField fx:id="dbPasswordField" prefWidth="200"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Button fx:id="testDbButton" text="🔍 Tester la connexion" 
+                                onAction="#handleTestDb" styleClass="btn-secondary"/>
+                        <Label fx:id="dbTestResultLabel" text="" styleClass="test-result"/>
+                    </HBox>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Section Multijoueur -->
+                <VBox spacing="15" styleClass="settings-section">
+                    <Label text="🌐 Réseau multijoueur" styleClass="section-title"/>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Adresse serveur:" prefWidth="200"/>
+                        <TextField fx:id="serverAddressField" prefWidth="200" text="localhost"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Port:" prefWidth="200"/>
+                        <Spinner fx:id="serverPortSpinner" prefWidth="120" min="1024" max="65535" 
+                                 initialValue="5555" editable="true"/>
+                    </HBox>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Section Thème -->
+                <VBox spacing="15" styleClass="settings-section">
+                    <Label text="🎨 Apparence" styleClass="section-title"/>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Thème:" prefWidth="200"/>
+                        <ToggleGroup fx:id="themeToggleGroup"/>
+                        <RadioButton fx:id="lightThemeRadio" text="Clair" toggleGroup="$themeToggleGroup" selected="true"/>
+                        <RadioButton fx:id="darkThemeRadio" text="Sombre" toggleGroup="$themeToggleGroup"/>
+                    </HBox>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Langue:" prefWidth="200"/>
+                        <ComboBox fx:id="languageComboBox" prefWidth="200">
+                            <items>
+                                <String fx:value="Français"/>
+                                <String fx:value="English"/>
+                                <String fx:value="العربية"/>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" styleClass="page-footer">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <Button fx:id="saveButton" text="💾 Enregistrer" onAction="#handleSave" 
+                    styleClass="btn-success" prefWidth="180" prefHeight="40"/>
+            
+            <Button fx:id="resetButton" text="🔄 Réinitialiser" onAction="#handleReset" 
+                    styleClass="btn-warning" prefWidth="180" prefHeight="40"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button fx:id="backButton" text="⬅️ Retour" onAction="#handleBack" 
+                    styleClass="btn-outline" prefWidth="150" prefHeight="40"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

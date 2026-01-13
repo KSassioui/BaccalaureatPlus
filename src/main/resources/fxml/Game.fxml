@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.baccalaureatplus.controller.GameController"
+            styleClass="game-container">
+    
+    <top>
+        <VBox styleClass="game-header">
+            <HBox alignment="CENTER" spacing="40" styleClass="game-info-bar">
+                <padding>
+                    <Insets top="15" right="30" bottom="15" left="30"/>
+                </padding>
+                
+                <!-- Joueur -->
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Joueur" styleClass="info-label"/>
+                    <Label fx:id="playerNameLabel" text="Joueur" styleClass="info-value"/>
+                </VBox>
+                
+                <!-- Lettre -->
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Lettre" styleClass="info-label"/>
+                    <Label fx:id="letterLabel" text="?" styleClass="letter-display">
+                        <font>
+                            <Font name="System Bold" size="48"/>
+                        </font>
+                    </Label>
+                </VBox>
+                
+                <!-- Timer -->
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Temps restant" styleClass="info-label"/>
+                    <Label fx:id="timerLabel" text="02:00" styleClass="timer-display">
+                        <font>
+                            <Font name="System Bold" size="32"/>
+                        </font>
+                    </Label>
+                    <ProgressBar fx:id="timerProgress" prefWidth="150" progress="1.0" styleClass="timer-progress"/>
+                </VBox>
+                
+                <!-- Score -->
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Score" styleClass="info-label"/>
+                    <Label fx:id="scoreLabel" text="0" styleClass="score-display">
+                        <font>
+                            <Font name="System Bold" size="32"/>
+                        </font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="game-scroll-pane">
+            <VBox fx:id="categoriesContainer" alignment="TOP_CENTER" spacing="15" styleClass="categories-container" fillWidth="true">
+                <padding>
+                    <Insets top="20" right="40" bottom="20" left="40"/>
+                </padding>
+                
+                <!-- Les catégories seront ajoutées dynamiquement -->
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" styleClass="game-footer">
+            <padding>
+                <Insets top="15" right="30" bottom="15" left="30"/>
+            </padding>
+            
+            <Button fx:id="submitButton" text="✓ Valider mes réponses" 
+                    onAction="#handleSubmit" styleClass="btn-success" prefWidth="250" prefHeight="45"/>
+            
+            <Button fx:id="newLetterButton" text="🔄 Nouvelle lettre" 
+                    onAction="#handleNewLetter" styleClass="btn-warning" prefWidth="200" prefHeight="45"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button fx:id="quitButton" text="❌ Quitter" 
+                    onAction="#handleQuit" styleClass="btn-danger" prefWidth="150" prefHeight="45"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

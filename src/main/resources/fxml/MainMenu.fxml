@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.baccalaureatplus.controller.MainMenuController"
+            styleClass="main-container">
+    
+    <top>
+        <VBox alignment="CENTER" spacing="10" styleClass="header">
+            <padding>
+                <Insets top="30" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="🎲 Baccalauréat+" styleClass="title-main">
+                <font>
+                    <Font name="System Bold" size="48"/>
+                </font>
+            </Label>
+            
+            <Label text="لعبة الحروف" styleClass="title-arabic">
+                <font>
+                    <Font size="28"/>
+                </font>
+            </Label>
+            
+            <Label text="Le jeu de mots classique revisité" styleClass="subtitle"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="40" right="60" bottom="40" left="60"/>
+            </padding>
+            
+            <!-- Nom du joueur -->
+            <HBox alignment="CENTER" spacing="15" styleClass="player-input">
+                <Label text="Votre nom:" styleClass="label-input"/>
+                <TextField fx:id="playerNameField" promptText="Entrez votre nom" 
+                           prefWidth="250" styleClass="text-field-main"/>
+            </HBox>
+            
+            <!-- Boutons de mode de jeu -->
+            <VBox alignment="CENTER" spacing="15" styleClass="menu-buttons">
+                <padding>
+                    <Insets top="30"/>
+                </padding>
+                
+                <Button fx:id="soloButton" text="🎯 Mode Solo" 
+                        onAction="#handleSoloMode" styleClass="btn-primary" prefWidth="300" prefHeight="50">
+                    <tooltip>
+                        <Tooltip text="Jouez seul et testez vos connaissances"/>
+                    </tooltip>
+                </Button>
+                
+                <Button fx:id="createMultiButton" text="🌐 Créer une partie multijoueur" 
+                        onAction="#handleCreateMultiplayer" styleClass="btn-secondary" prefWidth="300" prefHeight="50">
+                    <tooltip>
+                        <Tooltip text="Créez une partie et invitez vos amis"/>
+                    </tooltip>
+                </Button>
+                
+                <Button fx:id="joinMultiButton" text="🔗 Rejoindre une partie" 
+                        onAction="#handleJoinMultiplayer" styleClass="btn-secondary" prefWidth="300" prefHeight="50">
+                    <tooltip>
+                        <Tooltip text="Rejoignez une partie existante"/>
+                    </tooltip>
+                </Button>
+
+                
+                <Button fx:id="categoriesButton" text="📂 Gérer les catégories" 
+                        onAction="#handleCategories" styleClass="btn-outline" prefWidth="300" prefHeight="45"/>
+                
+                <Button fx:id="leaderboardButton" text="🏆 Classement" 
+                        onAction="#handleLeaderboard" styleClass="btn-outline" prefWidth="300" prefHeight="45"/>
+                
+                <Button fx:id="settingsButton" text="⚙️ Paramètres" 
+                        onAction="#handleSettings" styleClass="btn-outline" prefWidth="300" prefHeight="45"/>
+
+            </VBox>
+        </VBox>
+    </center>
+    
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <Label fx:id="statusLabel" text="Prêt à jouer" styleClass="status-text"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Label text="v1.0.0 - Module Java Avancé" styleClass="version-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

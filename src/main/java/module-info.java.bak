@@ -1,0 +1,41 @@
+module com.baccalaureatplus {
+    // JavaFX
+    requires javafx.controls;
+    requires javafx.fxml;
+    requires javafx.graphics;
+    
+    // Base de données
+    requires java.sql;
+    
+    // JSON
+    requires com.google.gson;
+    
+    // HTTP
+    requires java.net.http;
+    
+    // PDF Export
+    requires kernel;
+    requires layout;
+    requires io;
+    
+    // CSV Export
+    requires org.apache.commons.csv;
+    
+    // Logging
+    requires org.slf4j;
+    
+    // Ouvrir les packages pour JavaFX FXML
+    opens com.baccalaureatplus to javafx.fxml;
+    opens com.baccalaureatplus.controller to javafx.fxml;
+    opens com.baccalaureatplus.model to javafx.base, com.google.gson;
+    opens com.baccalaureatplus.network to com.google.gson;
+    
+    // Exporter les packages
+    exports com.baccalaureatplus;
+    exports com.baccalaureatplus.controller;
+    exports com.baccalaureatplus.model;
+    exports com.baccalaureatplus.service;
+    exports com.baccalaureatplus.dao;
+    exports com.baccalaureatplus.network;
+    exports com.baccalaureatplus.config;
+}
